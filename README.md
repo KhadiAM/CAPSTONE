@@ -1,23 +1,50 @@
-:blue_book: LearningApp
+# Learning Insight
 
-LearningApp adalah aplikasi React sederhana untuk login, register, dashboard dengan AI insight, progress tracking, dan logout.
+Proyek capstone program ASAH (Dicoding × Accenture). Aplikasi web untuk melihat
+gambaran belajar seorang pengguna: progres nilai, gaya belajar, dan rekomendasi
+materi.
 
-:rocket: Fitur
+## Isi
 
-Register akun baru
+**Frontend** (`Learning Insight/frontend`)
 
-Login dengan akun terdaftar
+- Register dan login, dengan halaman yang hanya bisa dibuka setelah login.
+- Dashboard: persentase progres, rata-rata nilai, waktu belajar paling produktif,
+  tipe gaya belajar, dan daftar rekomendasi.
+- Grafik riwayat nilai dengan Recharts.
+- Halaman Insights, Progress, dan Settings, dengan sidebar navigasi.
 
-Proteksi halaman (hanya bisa akses dashboard kalau sudah login)
+**Backend** (`Learning Insight/backend`)
 
-Sidebar navigasi (Dashboard, Insights, Progress, Settings)
+- REST API Express dengan endpoint `POST /register` dan `POST /login`.
+- Password di-hash dengan bcrypt, login mengembalikan token JWT.
+- Data pengguna disimpan di SQLite.
 
-Header dengan username, avatar inisial, dan tombol logout
+## Status
 
-:gear: Instalasi & Setup
+Autentikasi sudah tersambung ke backend. Data dashboard masih berupa data contoh
+dari `frontend/src/api.js`, yang disiapkan untuk diganti dengan endpoint model
+machine learning saat sudah tersedia.
 
-Clone Repository git clone https://github.com/KhadiAM/CAPSTONE
+## Teknologi
 
-Install Dependencies npm install
+React 19, React Router, Tailwind CSS, Recharts, Axios, Express 5, SQLite,
+bcryptjs, jsonwebtoken.
 
-Jalankan Aplikasi npm run dev
+## Menjalankan
+
+Butuh Node.js 22 atau lebih baru.
+
+```bash
+# backend, berjalan di http://localhost:4000
+cd "Learning Insight/backend"
+npm install
+node server.js
+
+# frontend, di terminal lain, berjalan di http://localhost:5173
+cd "Learning Insight/frontend"
+npm install
+npm run dev
+```
+
+Buat akun lewat halaman Register, lalu login.
